@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quick Niim — Matt's Cat Barn</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231c1917'/%3E%3Crect x='14' y='24' width='36' height='22' rx='5' fill='%23f7f5f0'/%3E%3Crect x='20' y='14' width='24' height='12' rx='2' fill='%23e5e0d5'/%3E%3Crect x='20' y='38' width='24' height='14' rx='2' fill='%23ffffff' stroke='%231c1917' stroke-width='2'/%3E%3Ccircle cx='43' cy='31' r='2.5' fill='%2322c55e'/%3E%3C/svg%3E"
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("quickniim_theme");
+          var theme =
+            saved === "dark" || saved === "light"
+              ? saved
+              : window.matchMedia("(prefers-color-scheme: dark)").matches
+                ? "dark"
+                : "light";
+          document.documentElement.setAttribute("data-theme", theme);
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <main class="app">
+      <header class="header">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">🏷️</div>
+          <div>
+            <a class="home-link" href="../">← Matt's Cat Barn</a>
+            <h1>Quick Niim</h1>
+            <p class="subtitle">Niimbot B21 Pro · Direct Browser Printing</p>
+          </div>
+        </div>
+
+        <div class="header-right">
+          <div class="connect-actions" id="connect-actions">
+            <button id="btn-connect-ble" class="btn btn-primary" type="button">
+              <span class="btn-icon" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m7 7 10 10-5 5V2l5 5L7 17" />
+                </svg>
+              </span>
+              Connect Bluetooth
+            </button>
+            <button id="btn-connect-usb" class="btn btn-secondary" type="button" title="Connect via USB cable (Web Serial)">
+              USB
+            </button>
+          </div>
+
+          <div class="connected-pill hidden" id="connected-pill">
+            <span class="status-dot" id="status-dot"></span>
+            <div class="connected-info">
+              <span class="connected-name" id="connected-name">B21 Pro</span>
+              <span class="connected-meta" id="connected-meta">300 DPI</span>
+            </div>
+            <button id="btn-disconnect" class="btn btn-ghost btn-sm" type="button">Disconnect</button>
+          </div>
+
+          <button id="btn-theme" class="btn btn-secondary btn-icon-only" type="button" aria-label="Switch to dark mode" title="Toggle light/dark mode">
+            <svg id="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </svg>
+            <svg id="icon-sun" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2" />
+              <path d="M12 20v2" />
+              <path d="m4.93 4.93 1.41 1.41" />
+              <path d="m17.66 17.66 1.41 1.41" />
+              <path d="M2 12h2" />
+              <path d="M20 12h2" />
+              <path d="m6.34 17.66-1.41 1.41" />
+              <path d="m19.07 4.93-1.41 1.41" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <div id="browser-warning" class="banner banner-warn hidden" role="alert">
+        <strong>Browser support note:</strong> Web Bluetooth and Web Serial require a Chromium browser (Chrome, Edge, or Brave) over <code>localhost</code> or <code>https://</code>. You can still preview labels here.
+      </div>
+
+      <div id="status-banner" class="banner hidden" role="status" aria-live="polite"></div>
+
+      <section class="card paper-bar" aria-label="Paper size">
+        <div class="paper-status">
+          <span class="paper-badge" id="paper-badge">Default</span>
+          <span class="paper-dims" id="paper-dims">50 × 30 mm</span>
+          <span class="paper-extra" id="paper-extra"></span>
+        </div>
+
+        <div class="paper-controls">
+          <button id="btn-redetect" class="btn btn-ghost btn-sm hidden" type="button" title="Re-read RFID & paper sensor from printer">
+            ↻ Detect
+          </button>
+          <select id="preset-select" class="select-sm" aria-label="Paper size preset">
+            <option value="50x30">50 × 30 mm</option>
+            <option value="50x50">50 × 50 mm</option>
+            <option value="40x30">40 × 30 mm</option>
+            <option value="40x20">40 × 20 mm</option>
+            <option value="50x25">50 × 25 mm</option>
+            <option value="50x80">50 × 80 mm</option>
+            <option value="40x60">40 × 60 mm</option>
+            <option value="30x20">30 × 20 mm</option>
+            <option value="30x15">30 × 15 mm</option>
+            <option value="custom">Custom…</option>
+          </select>
+          <button id="btn-rotate" class="btn btn-ghost btn-sm" type="button" aria-pressed="false" title="Rotate label orientation 90°">
+            ⟳ Rotate
+          </button>
+        </div>
+
+        <div class="custom-size-row hidden" id="custom-size-row">
+          <label>
+            Width (mm)
+            <input id="custom-width" type="number" min="10" max="50" step="1" value="50" />
+          </label>
+          <span class="times" aria-hidden="true">×</span>
+          <label>
+            Height (mm)
+            <input id="custom-height" type="number" min="10" max="200" step="1" value="30" />
+          </label>
+          <span class="custom-hint" id="custom-hint">Saved automatically for loaded roll</span>
+        </div>
+      </section>
+
+      <section class="preview-stage" aria-label="Label preview">
+        <div class="sticker-frame" id="sticker-frame">
+          <canvas id="preview-canvas"></canvas>
+          <div class="empty-hint" id="empty-hint">Type below to preview your label</div>
+        </div>
+        <div class="preview-caption" id="preview-caption">
+          50 × 30 mm · 576 × 354 px · 300 DPI
+        </div>
+      </section>
+
+      <section class="card editor-card">
+        <label class="sr-only" for="label-text">Label text</label>
+        <textarea
+          id="label-text"
+          rows="3"
+          placeholder="Type what you want to print… 🐱&#10;Multi-line text & emojis auto-fit the paper!"
+          spellcheck="true"
+          autofocus
+        ></textarea>
+
+        <div class="emoji-toolbar">
+          <div class="quick-emojis" id="quick-emojis" aria-label="Quick emojis"></div>
+          <button id="btn-more-emojis" class="btn btn-ghost btn-sm emoji-more-btn" type="button" aria-expanded="false">
+            More ▾
+          </button>
+        </div>
+
+        <div class="emoji-drawer hidden" id="emoji-drawer" aria-label="More emojis"></div>
+
+        <div class="size-row" aria-label="Text size">
+          <span class="size-label">Text size</span>
+          <button id="btn-size-auto" class="btn btn-toggle btn-sm active" type="button" aria-pressed="true" title="Automatically fit text to paper">
+            Auto
+          </button>
+          <div class="stepper size-stepper">
+            <button id="btn-size-dec" type="button" aria-label="Decrease text size">−</button>
+            <input
+              id="size-slider"
+              class="size-slider"
+              type="range"
+              min="12"
+              max="300"
+              step="2"
+              value="64"
+              aria-label="Manual text size"
+            />
+            <button id="btn-size-inc" type="button" aria-label="Increase text size">+</button>
+          </div>
+          <span id="size-readout" class="size-readout">Auto</span>
+        </div>
+
+        <div class="options-row">
+          <div class="opt-group">
+            <label for="render-mode">Mode</label>
+            <select id="render-mode" class="select-sm">
+              <option value="dither">Emoji Dither</option>
+              <option value="crisp">Crisp Text</option>
+              <option value="grayscale" id="opt-grayscale" hidden>Grayscale</option>
+            </select>
+          </div>
+
+          <div class="opt-group">
+            <label for="density-select">Darkness</label>
+            <select id="density-select" class="select-sm">
+              <option value="1">1 (Light)</option>
+              <option value="2">2</option>
+              <option value="3" selected>3 (Normal)</option>
+              <option value="4">4</option>
+              <option value="5">5 (Dark)</option>
+            </select>
+          </div>
+
+          <div class="opt-group">
+            <button id="btn-bold" class="btn btn-toggle btn-sm active" type="button" aria-pressed="true" title="Toggle bold text">
+              <strong>B</strong>
+            </button>
+            <button id="btn-align" class="btn btn-toggle btn-sm" type="button" title="Cycle alignment (Center / Left)">
+              Center
+            </button>
+          </div>
+
+          <div class="opt-group copies-group">
+            <label>Copies</label>
+            <div class="stepper">
+              <button id="btn-copies-dec" type="button" aria-label="Decrease copies">−</button>
+              <span id="copies-value">1</span>
+              <button id="btn-copies-inc" type="button" aria-label="Increase copies">+</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="print-footer">
+        <div class="progress-wrap hidden" id="progress-wrap">
+          <div class="progress-bar" id="progress-bar"></div>
+        </div>
+        <button id="btn-print" class="btn btn-print" type="button" disabled>
+          <span id="btn-print-label">Connect printer to print</span>
+          <span class="shortcut-hint" id="shortcut-hint">⌘↵</span>
+        </button>
+      </section>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
+

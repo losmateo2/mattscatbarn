@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Matt's Cat Barn</title>
+    <meta
+      name="description"
+      content="Small, useful web tools at mattscatbarn.com — running right in your browser."
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231c1917'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle'%3E%F0%9F%90%B1%3C/text%3E%3C/svg%3E"
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("quickniim_theme");
+          var theme =
+            saved === "dark" || saved === "light"
+              ? saved
+              : window.matchMedia("(prefers-color-scheme: dark)").matches
+                ? "dark"
+                : "light";
+          document.documentElement.setAttribute("data-theme", theme);
+        } catch (e) {}
+      })();
+    </script>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f6f4ef;
+        --surface: #ffffff;
+        --surface-subtle: #f1eee7;
+        --border: #e5dfd3;
+        --border-strong: #d4cbb9;
+        --ink: #1c1917;
+        --ink-muted: #6b6359;
+        --brand-bg: #1c1917;
+        --accent: #d45d1f;
+        --accent-soft: #fdf1ea;
+        --radius: 16px;
+        --shadow-sm: 0 1px 2px rgba(28, 25, 23, 0.05);
+        --shadow-hover: 0 10px 24px rgba(28, 25, 23, 0.09);
+      }
+
+      [data-theme="dark"] {
+        color-scheme: dark;
+        --bg: #141311;
+        --surface: #1e1c19;
+        --surface-subtle: #292622;
+        --border: #332f29;
+        --border-strong: #474139;
+        --ink: #f4f1ea;
+        --ink-muted: #a69e92;
+        --brand-bg: #292622;
+        --accent: #eb7232;
+        --accent-soft: rgba(235, 114, 50, 0.16);
+        --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+        --shadow-hover: 0 12px 28px rgba(0, 0, 0, 0.45);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        min-height: 100%;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .hidden {
+        display: none !important;
+      }
+
+      .page {
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 36px 20px 56px;
+        display: flex;
+        flex-direction: column;
+        gap: 32px;
+      }
+
+      .top-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .brand-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 14px;
+        background: var(--brand-bg);
+        border: 1px solid var(--border);
+        display: grid;
+        place-items: center;
+        font-size: 24px;
+        box-shadow: var(--shadow-sm);
+        flex-shrink: 0;
+      }
+
+      .brand h1 {
+        margin: 0;
+        font-size: 24px;
+        font-weight: 750;
+        letter-spacing: -0.025em;
+        line-height: 1.15;
+      }
+
+      .brand p {
+        margin: 4px 0 0;
+        font-size: 14px;
+        color: var(--ink-muted);
+      }
+
+      .theme-btn {
+        width: 40px;
+        height: 40px;
+        border-radius: 11px;
+        border: 1px solid var(--border-strong);
+        background: var(--surface);
+        color: var(--ink);
+        display: grid;
+        place-items: center;
+        cursor: pointer;
+        flex-shrink: 0;
+        transition: background-color 0.15s ease, transform 0.08s ease;
+      }
+
+      .theme-btn:hover {
+        background: var(--surface-subtle);
+      }
+
+      .theme-btn:active {
+        transform: scale(0.96);
+      }
+
+      .section-heading {
+        margin: 0 0 14px;
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--ink-muted);
+      }
+
+      .apps-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 14px;
+      }
+
+      .app-card {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        padding: 18px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow-sm);
+        text-decoration: none;
+        color: inherit;
+        transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+      }
+
+      .app-card:hover {
+        transform: translateY(-2px);
+        border-color: var(--accent);
+        box-shadow: var(--shadow-hover);
+      }
+
+      .app-card-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .app-card-title-wrap {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+      }
+
+      .app-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 11px;
+        background: var(--surface-subtle);
+        border: 1px solid var(--border);
+        display: grid;
+        place-items: center;
+        font-size: 20px;
+        flex-shrink: 0;
+      }
+
+      .app-title {
+        margin: 0;
+        font-size: 17px;
+        font-weight: 700;
+        letter-spacing: -0.015em;
+      }
+
+      .app-tag {
+        font-size: 11px;
+        font-weight: 600;
+        padding: 3px 8px;
+        border-radius: 999px;
+        background: var(--accent-soft);
+        color: var(--accent);
+        white-space: nowrap;
+      }
+
+      .app-desc {
+        margin: 0;
+        font-size: 14px;
+        line-height: 1.5;
+        color: var(--ink-muted);
+      }
+
+      .app-cta {
+        margin-top: auto;
+        padding-top: 4px;
+        font-size: 13.5px;
+        font-weight: 600;
+        color: var(--accent);
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+      }
+
+      .app-card:hover .app-cta-arrow {
+        transform: translateX(3px);
+      }
+
+      .app-cta-arrow {
+        transition: transform 0.15s ease;
+      }
+
+      .footer {
+        padding-top: 12px;
+        border-top: 1px solid var(--border);
+        font-size: 12.5px;
+        color: var(--ink-muted);
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      @media (max-width: 520px) {
+        .page {
+          padding: 24px 16px 40px;
+        }
+        .brand h1 {
+          font-size: 21px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <header class="top-bar">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">🐱</div>
+          <div>
+            <h1>Matt's Cat Barn</h1>
+            <p>Small, useful web tools that run right in your browser.</p>
+          </div>
+        </div>
+
+        <button id="btn-theme" class="theme-btn" type="button" aria-label="Switch to dark mode" title="Toggle light/dark mode">
+          <svg id="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+          <svg id="icon-sun" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2" />
+            <path d="M12 20v2" />
+            <path d="m4.93 4.93 1.41 1.41" />
+            <path d="m17.66 17.66 1.41 1.41" />
+            <path d="M2 12h2" />
+            <path d="M20 12h2" />
+            <path d="m6.34 17.66-1.41 1.41" />
+            <path d="m19.07 4.93-1.41 1.41" />
+          </svg>
+        </button>
+      </header>
+
+      <section aria-labelledby="apps-heading">
+        <h2 class="section-heading" id="apps-heading">Available Apps</h2>
+        <div class="apps-grid">
+          <a class="app-card" href="./quickNiim/">
+            <div class="app-card-head">
+              <div class="app-card-title-wrap">
+                <div class="app-icon" aria-hidden="true">🏷️</div>
+                <h3 class="app-title">Quick Niim</h3>
+              </div>
+              <span class="app-tag">Bluetooth · USB</span>
+            </div>
+            <p class="app-desc">
+              Print thermal labels straight from Chrome to a Niimbot B21 Pro (and other Niimbot printers) with auto paper detection, auto/manual text sizing, and emoji support.
+            </p>
+            <span class="app-cta">
+              Open app <span class="app-cta-arrow" aria-hidden="true">→</span>
+            </span>
+          </a>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span>mattscatbarn.com</span>
+        <span>All apps run locally in your browser — no accounts required.</span>
+      </footer>
+    </main>
+
+    <script>
+      (function () {
+        var STORAGE_KEY = "quickniim_theme";
+        var btn = document.getElementById("btn-theme");
+        var iconMoon = document.getElementById("icon-moon");
+        var iconSun = document.getElementById("icon-sun");
+
+        function applyTheme(theme, persist) {
+          var isDark = theme === "dark";
+          document.documentElement.setAttribute("data-theme", isDark ? "dark" : "light");
+          iconMoon.classList.toggle("hidden", isDark);
+          iconSun.classList.toggle("hidden", !isDark);
+          btn.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
+          btn.title = isDark ? "Switch to light mode" : "Switch to dark mode";
+          if (persist) {
+            try {
+              localStorage.setItem(STORAGE_KEY, isDark ? "dark" : "light");
+            } catch (e) {}
+          }
+        }
+
+        var initial = document.documentElement.getAttribute("data-theme") || "light";
+        applyTheme(initial, false);
+
+        btn.addEventListener("click", function () {
+          var current = document.documentElement.getAttribute("data-theme");
+          applyTheme(current === "dark" ? "light" : "dark", true);
+        });
+      })();
+    </script>
+  </body>
+</html>

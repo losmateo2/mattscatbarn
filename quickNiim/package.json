@@ -1,0 +1,18 @@
+{
+  "name": "quick-niim",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Simple web label printer for Niimbot B21 Pro with auto paper detection, auto-sizing text, and emoji support",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@mmote/niimbluelib": "^0.50.1"
+  },
+  "devDependencies": {
+    "vite": "^8.0.0"
+  }
+}
