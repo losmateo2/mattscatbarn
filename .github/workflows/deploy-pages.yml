@@ -40,7 +40,7 @@ jobs:
       - name: Assemble site
         run: |
           mkdir -p _site/quickNiim
-          cp index.html _site/
+          cp index.html 404.html _site/
           cp -r quickNiim/dist/* _site/quickNiim/
 
       - name: Setup Pages

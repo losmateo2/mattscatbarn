@@ -5,6 +5,14 @@ A collection of small, browser-based tools hosted via GitHub Pages.
 ## Apps
 - **Quick Niim** (`/quickNiim/`) — Direct browser label printing for Niimbot B21 Pro (and other Niimbot printers) over Web Bluetooth or USB Serial.
 
+## Browser & Device Support (Quick Niim)
+
+Quick Niim uses Web Bluetooth and Web Serial, which require **HTTPS** (or `localhost`):
+
+- **Desktop Chrome, Edge, or Brave:** Full support for both **Bluetooth** and **USB**.
+- **Android Chrome:** Supports **Bluetooth** (Web Bluetooth).
+- **Safari / Firefox / iOS (iPhone & iPad):** Web Bluetooth and Web Serial are not supported (Apple restricts Web Bluetooth in WebKit on iOS). You can still preview labels, or use a third-party Web Bluetooth browser like Bluefy on iOS.
+
 ## Local Development
 
 Run Quick Niim locally:
@@ -35,7 +43,10 @@ npx serve _site
      - `185.199.111.153`
    - Add a `CNAME` record for `www` pointing to `losmateo2.github.io`.
 
-## License
+## License & Disclaimer
 
 MIT — see [LICENSE](./LICENSE). Quick Niim uses [`@mmote/niimbluelib`](https://github.com/MultiMote/niimbluelib) (MIT).
+
+Not affiliated with, endorsed by, or sponsored by NIIMBOT.
+
 

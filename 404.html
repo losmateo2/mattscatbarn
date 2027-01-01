@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Page Not Found — Matt's Cat Barn</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231c1917'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle'%3E%F0%9F%90%B1%3C/text%3E%3C/svg%3E"
+    />
+    <script>
+      (function () {
+        // Case-insensitive redirect for known app paths (works on both custom domain and github.io/mattscatbarn/)
+        var routes = { quickniim: "quickNiim" };
+        var path = window.location.pathname;
+        var parts = path.split("/");
+        var changed = false;
+        for (var i = 0; i < parts.length; i++) {
+          var key = parts[i].toLowerCase();
+          if (routes[key] && parts[i] !== routes[key]) {
+            parts[i] = routes[key];
+            changed = true;
+          }
+        }
+        if (changed) {
+          var target = parts.join("/");
+          if (!target.endsWith("/") && !/\.[a-z0-9]+$/i.test(target)) {
+            target += "/";
+          }
+          window.location.replace(target + window.location.search + window.location.hash);
+          return;
+        }
+
+        try {
+          var saved = localStorage.getItem("quickniim_theme");
+          var theme =
+            saved === "dark" || saved === "light"
+              ? saved
+              : window.matchMedia("(prefers-color-scheme: dark)").matches
+                ? "dark"
+                : "light";
+          document.documentElement.setAttribute("data-theme", theme);
+        } catch (e) {}
+      })();
+    </script>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f6f4ef;
+        --surface: #ffffff;
+        --border: #e5dfd3;
+        --ink: #1c1917;
+        --ink-muted: #6b6359;
+        --accent: #d45d1f;
+        --accent-hover: #bc4f16;
+      }
+
+      [data-theme="dark"] {
+        color-scheme: dark;
+        --bg: #141311;
+        --surface: #1e1c19;
+        --border: #332f29;
+        --ink: #f4f1ea;
+        --ink-muted: #a69e92;
+        --accent: #eb7232;
+        --accent-hover: #f28448;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+      }
+
+      .card {
+        max-width: 420px;
+        width: 100%;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 28px 24px;
+        text-align: center;
+      }
+
+      .icon {
+        font-size: 36px;
+        margin-bottom: 10px;
+      }
+
+      h1 {
+        margin: 0 0 8px;
+        font-size: 20px;
+        font-weight: 700;
+      }
+
+      p {
+        margin: 0 0 20px;
+        font-size: 14px;
+        line-height: 1.5;
+        color: var(--ink-muted);
+      }
+
+      a.btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 10px 16px;
+        border-radius: 10px;
+        background: var(--accent);
+        color: #ffffff;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+      }
+
+      a.btn:hover {
+        background: var(--accent-hover);
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <div class="icon" aria-hidden="true">🐱</div>
+      <h1>Page not found</h1>
+      <p>That page doesn't exist in the barn. Head back home to see the available apps.</p>
+      <a id="home-btn" class="btn" href="/">Back to Matt's Cat Barn</a>
+    </main>
+    <script>
+      (function () {
+        var btn = document.getElementById("home-btn");
+        if (window.location.hostname.endsWith(".github.io")) {
+          var first = window.location.pathname.split("/").filter(Boolean)[0];
+          if (first) btn.href = "/" + first + "/";
+        }
+      })();
+    </script>
+  </body>
+</html>
