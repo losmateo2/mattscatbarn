@@ -34,3 +34,8 @@ npx serve _site
      - `185.199.110.153`
      - `185.199.111.153`
    - Add a `CNAME` record for `www` pointing to `losmateo2.github.io`.
+
+## License
+
+MIT — see [LICENSE](./LICENSE). Quick Niim uses [`@mmote/niimbluelib`](https://github.com/MultiMote/niimbluelib) (MIT).
+
